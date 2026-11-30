@@ -10,7 +10,7 @@ To run the analysis using RStudio, first install, if needed, the needed R packag
 
 ```
 install.packages(c("targets", "tarchetypes", "tidyverse", "crew", "sf", "broom", "pROC", "MLmetrics",
-               "ggcorrplot", "ggh4x"))
+               "ggcorrplot", "ggh4x", "arrow"))
 ```
 
 The analysis uses INLA, to install INLA check the instructions [on this page](https://www.r-inla.org/download/index.html), make sure that the R version match the INLA version.
@@ -24,9 +24,10 @@ tar_make()
 
 This should run the whole pipeline taking approx. 45min to run.
 
-You can then explore individual models or outputs using:
+You can then explore individual models or outputs using command like:
 
 ```
+# read in the fitted model for Quercus petreae with BAI1
 m <- tar_read(model_03_abg.gtot_0.ba_tot)
 ```
 
